@@ -1,0 +1,310 @@
+@font-face {
+  font-family: "HankenGrotesk";
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("assets/fonts/HankenGrotesk-VariableFont_wght.ttf")
+    format("truetype");
+}
+:root {
+  /* 🎨 COLORS */
+  --light-red: hsl(0, 100%, 67%);
+  --orangey-yellow: hsl(39, 100%, 56%);
+  --green-teal: hsl(166, 100%, 37%);
+  --cobalt-blue: hsl(234, 85%, 45%);
+
+  --light-slate-blue: hsl(252, 100%, 67%);
+  --light-royal-blue: hsl(241, 81%, 54%);
+  --violet-blue: hsla(256, 72%, 46%, 1);
+  --persian-blue: hsla(241, 72%, 46%, 0);
+
+  --white: hsl(0, 0%, 100%);
+  --pale-blue: hsl(221, 100%, 96%);
+  --light-lavender: hsl(241, 100%, 89%);
+  --dark-gray-blue: hsl(224, 30%, 27%);
+  --dark-gray-blue-light: hsla(224, 30%, 27%, 0.554);
+
+  /* 📐 SPACING SYSTEM (base 10px) */
+  --space-2: 0.2rem;
+  --space-4: 0.4rem;
+  --space-8: 0.8rem;
+  --space-12: 1.2rem;
+  --space-16: 1.6rem;
+  --space-24: 2.4rem;
+  --space-32: 3.2rem;
+  --space-48: 4.8rem;
+  --space-64: 6.4rem;
+  --space-80: 8rem;
+  --space-96: 9.6rem;
+  --space-128: 12.8rem;
+
+  /* 🔤 FONT SIZES (base 10px) */
+  --font-10: 1rem;
+  --font-12: 1.2rem;
+  --font-14: 1.4rem;
+  --font-16: 1.6rem;
+  --font-18: 1.8rem;
+  --font-20: 2rem;
+  --font-24: 2.4rem;
+  --font-30: 3rem;
+  --font-36: 3.6rem;
+  --font-44: 4.4rem;
+  --font-52: 5.2rem;
+  --font-62: 6.2rem;
+  --font-74: 7.4rem;
+  --font-86: 8.6rem;
+  --font-98: 9.8rem;
+
+  /* 🏋️ FONT WEIGHTS */
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* 📏 LINE HEIGHTS */
+  --line-height-default: 1;
+  --line-height-small: 1.05;
+  --line-height-paragraph: 1.6;
+
+  /* 🔡 LETTER SPACING */
+  --letter-spacing-tight: -0.05rem; /* -0.5px */
+  --letter-spacing-wide: 0.12rem; /* 1.2px */
+}
+
+/* Reset */
+/* ******************************** */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+html {
+  font-size: 62.5%;
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* GENERAL STYLES */
+/* ******************************** */
+@media (min-width: 600px) {
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+}
+body {
+  font-family: "HankenGrotesk", sans-serif;
+  font-size: 1.8rem;
+}
+p {
+  font-size: var(--font-18);
+}
+.grid-flow {
+  display: grid;
+  gap: var(--space-8);
+}
+.results {
+  justify-items: center;
+  gap: var(--space-24);
+  text-align: center;
+  background-image: linear-gradient(
+    to bottom,
+    var(--light-slate-blue),
+    var(--light-royal-blue)
+  );
+  color: rgba(255, 255, 255, 0.607);
+  font-size: var(--font-14);
+  padding: var(--space-16) var(--space-24);
+  padding-bottom: var(--space-24);
+  border-radius: 0 0 3.2rem 3.2rem;
+}
+
+.section-title {
+  font-size: var(--font-20);
+  font-weight: var(--font-weight-medium);
+}
+.result-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(to bottom, #4e23cb, #4539f010);
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+}
+.result-score span {
+  font-size: var(--font-52);
+  color: var(--pale-blue);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.result-overview {
+  color: var(--pale-blue);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-24);
+  letter-spacing: 0.5px;
+}
+
+.result-rank {
+  font-size: var(--font-18);
+  text-align: center;
+}
+
+/* summary */
+.summary {
+  gap: var(--space-24);
+  padding: var(--space-32);
+}
+.summary .section-title {
+  color: var(--dark-gray-blue);
+  font-weight: var(--font-weight-bold);
+}
+.summary-items {
+  font-size: var(--font-14);
+  font-weight: var(--font-weight-medium);
+  gap: var(--space-12);
+}
+.summary-item {
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16);
+}
+.summary-item div {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+.summary-item svg {
+  width: 2.4rem;
+}
+.summary-item:nth-child(1) {
+  background-color: #fff6f7;
+  color: #f55;
+}
+.summary-item:nth-child(2) {
+  background-color: #fffaf4;
+  color: #ffb21e;
+}
+.summary-item:nth-child(3) {
+  background-color: #f2fdf9;
+  color: #00bb8f;
+}
+.summary-item:nth-child(4) {
+  background-color: #f4f4fe;
+  color: #1125d6;
+}
+.summary-score {
+  color: var(--dark-gray-blue-light);
+  font-weight: var(--font-weight-bold);
+}
+.summary-score span {
+  color: var(--dark-gray-blue);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-32);
+  border: 0;
+  color: var(--pale-blue);
+  background-color: var(--dark-gray-blue);
+  font-weight: var(--font-weight-bold);
+  border-radius: 111px;
+  transition: all 0.3s ease-in-out;
+}
+.button:is(:active, :hover) {
+  background-color: #583cf8;
+}
+
+@media (min-width: 600px) {
+  body {
+    background-color: var(--pale-blue);
+  }
+  .result-summary {
+    max-width: 60rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #fff;
+    border-radius: 3.2rem;
+  }
+  .results {
+    border-radius: 3.2rem;
+    padding: var(--space-24);
+  }
+  .summary {
+    padding: var(--space-24);
+  }
+}
